@@ -13,50 +13,59 @@ PHONE = "(773) 270-1730"
 PHONE_TEL = "+17732701730"
 
 # ---------------------------------------------------------------- projects
-# type: "website" or "creative".  basis: "Bespoke engagement" | "DSPTCH package" | "Concept"
+# type: "website" or "creative".  basis: "Bespoke engagement" | "DSPTCH package" | "Studio project"
 # images: list of filenames in images/work/<slug>/ (first is the cover). Empty = placeholder.
 PROJECTS = [
-    # ---- Websites: DSPTCH concept sites (live). Shown first; label marks them as concepts.
-    dict(slug='alden-mercer', name='Alden & Mercer', hero_full=True, no_pair=True, thumb="thumb.jpg", type="website", label="Concept · Law", basis="Concept", url='https://alden-mercer.netlify.app',
+    # ---- Websites: DSPTCH studio sites (live). Shown first.
+    dict(slug='alden-mercer', name='Alden & Mercer', hero_full=True, no_pair=True, thumb="thumb.jpg", type="website", label="Law", basis="Studio project", url='https://alden-mercer.netlify.app',
          deliverables="Brand identity, copy, website design and build", color="#D9D5CF", featured=True,
          summary='A boutique business law firm site with an editorial serif voice, a practice-area guide and an insights section.', images=[f"{i:02d}.jpg" for i in range(1, 9)]),
-    dict(slug='xenro', name='Xenro', hero_full=True, type="website", label="Concept · Logistics", basis="Concept", url='https://xenro.netlify.app',
+    dict(slug='xenro', name='Xenro', hero_full=True, type="website", label="Logistics", basis="Studio project", url='https://xenro.netlify.app',
          deliverables="Brand identity, copy, website design and build", color="#D9D5CF", featured=True,
          summary='A freight, storage and distribution site with a quick-quote form in the hero and a clear path from first pickup to final handoff.', images=[f"{i:02d}.jpg" for i in range(1, 7)], thumb="thumb.jpg"),
-    dict(slug='vela-aesthetics', name='VELA Aesthetics', hero_full=True, thumb="thumb.jpg", type="website", label="Concept · Med spa", basis="Concept", url='https://vela-aesthetics.netlify.app',
+    dict(slug='vela-aesthetics', name='VELA Aesthetics', hero_full=True, thumb="thumb.jpg", type="website", label="Med spa", basis="Studio project", url='https://vela-aesthetics.netlify.app',
          deliverables="Brand identity, copy, website design and build", color="#D9D5CF", featured=True,
          summary='A New York med spa site built around a monumental wordmark, an editorial grid and calm, considered copy.', images=[f"{i:02d}.jpg" for i in range(1, 6)]),
-    dict(slug='davyn', name='DAVYN', hero_full=True, thumb="thumb.jpg", type="website", label="Concept · Dental", basis="Concept", url='https://davyn.netlify.app',
+    dict(slug='davyn', name='DAVYN', hero_full=True, thumb="thumb.jpg", type="website", label="Dental", basis="Studio project", url='https://davyn.netlify.app',
          deliverables="Brand identity, copy, website design and build", color="#D9D5CF", featured=True,
          summary='A boutique dental studio site with framed photography, frosted navigation and a consultation flow that puts nervous patients at ease.', images=[f"{i:02d}.jpg" for i in range(1, 7)]),
-    dict(slug='arena', name='ARENA', no_pair=True, hero_full=True, thumb="thumb.jpg", type="website", label="Concept · Men's health", basis="Concept", url='https://arena-health.netlify.app',
+    dict(slug='arena', name='ARENA', no_pair=True, hero_full=True, thumb="thumb.jpg", type="website", label="Men's health", basis="Studio project", url='https://arena-health.netlify.app',
          deliverables="Brand identity, copy, website design and build", color="#D9D5CF", featured=True,
          summary="A physician-led men's health and longevity clinic site, with photography that carries charge and copy built on restraint.", images=[f"{i:02d}.jpg" for i in range(1, 7)]),
-    dict(slug='qubik', name='QUBIK', hero_full=True, thumb="thumb.jpg", no_pair=True, type="website", label="Concept · Engineering", basis="Concept", url='https://qubik-ae.netlify.app',
+    dict(slug='qubik', name='QUBIK', hero_full=True, thumb="thumb.jpg", no_pair=True, type="website", label="Engineering", basis="Studio project", url='https://qubik-ae.netlify.app',
          deliverables="Brand identity, copy, website design and build", color="#D9D5CF", featured=True,
          summary='An architectural engineering firm site for commercial and industrial building: hard edges and photography-led layouts.', images=[f"{i:02d}.jpg" for i in range(1, 7)]),
+    dict(slug='skinlab', name='Skin LAB', hero_full=True, thumb="thumb.jpg", no_pair=True, type="website", label="Medical aesthetics", basis="Studio project", url='https://skinlab-birmingham.netlify.app',
+         deliverables="Copy, website design and build", color="#D9D5CF",
+         summary='A physician-led medical aesthetics clinic site: a calm editorial voice, treatments matched to concerns, and clear pricing.', images=[f"{i:02d}.jpg" for i in range(1, 7)]),
+    dict(slug='merrick', name='Merrick Roofing', hero_full=True, thumb="thumb.jpg", no_pair=True, type="website", label="Roofing", basis="Studio project", url='https://merrick-roofing.netlify.app',
+         deliverables="Copy, website design and build", color="#D9D5CF",
+         summary="A family-run North Shore roofing company site built for Chicago weather: proof up front, a clear path to a free inspection, and an estimate form.", images=[f"{i:02d}.jpg" for i in range(1, 8)]),
+    dict(slug='arlo', name='ARLO Plumbing', hero_full=True, thumb="thumb.jpg", no_pair=True, type="website", label="Plumbing", basis="Studio project", url='https://arlo-plumbing.netlify.app',
+         deliverables="Copy, website design and build", color="#D9D5CF",
+         summary="A Chicago plumbing team site with flat-rate clarity, 24/7 emergency service front and center, and a quick request flow.", images=[f"{i:02d}.jpg" for i in range(1, 7)]),
     # ---- Creative: brand work for the concept sites (pair = the matching website case study)
-    dict(slug="xenro-brand", name="Xenro", type="creative", thumb="thumb.jpg", label="Concept · Brand identity", basis="Concept",
+    dict(slug="xenro-brand", name="Xenro", type="creative", thumb="thumb.jpg", label="Brand identity", basis="Studio project",
          deliverables="Logo and identity system, color palette, fleet livery, signage, uniforms and merch, packaging, out-of-home, social, app icon",
          color="#D6D3CC", summary="A logistics brand built on one idea: forward motion. The arrow-and-X mark carries through everything, from trailer livery and hi-vis to billboards, social posts and the app icon.",
          images=[f"{i:02d}.jpg" for i in range(1, 12)]),
-    dict(slug="alden-mercer-brand", name="Alden & Mercer", type="creative", label="Concept · Brand identity", basis="Concept",
+    dict(slug="alden-mercer-brand", name="Alden & Mercer", type="creative", label="Brand identity", basis="Studio project",
          deliverables="Monogram and wordmark, color palette, business cards, presentation folder, out-of-home, digital display, social",
          color="#D6D3CC", summary="A business law brand built on composure: a precise AM monogram, a classic serif wordmark and a quiet navy-and-mint palette, carried from the business card to the subway platform.",
          images=[f"{i:02d}.jpg" for i in range(1, 11)]),
-    dict(slug="vela-brand", name="VELA", type="creative", thumb="thumb.jpg", label="Concept · Brand identity", basis="Concept",
+    dict(slug="vela-brand", name="VELA", type="creative", thumb="thumb.jpg", label="Brand identity", basis="Studio project",
          deliverables="Monogram and wordmark, color palette, signage, stationery, uniforms, packaging and totes, posters, social",
          color="#D6D3CC", summary="A New York med spa brand built on restraint: a fine-line VA monogram, a wide-set wordmark and a deep green and olive palette, carried from the front door to the treatment room.",
          images=[f"{i:02d}.jpg" for i in range(1, 12)]),
-    dict(slug="davyn-brand", name="DAVYN", type="creative", thumb="thumb.jpg", label="Concept · Brand identity", basis="Concept",
+    dict(slug="davyn-brand", name="DAVYN", type="creative", thumb="thumb.jpg", label="Brand identity", basis="Studio project",
          deliverables="Icon and wordmark, color palette, exterior signage, stationery, apparel and merch, in-clinic posters, out-of-home",
          color="#D6D3CC", summary="A dental brand designed to calm before the first appointment: a flowing D mark, navy and mint on soft neutrals, and patient-first imagery from the street sign to the waiting room.",
          images=[f"{i:02d}.jpg" for i in range(1, 11)]),
-    dict(slug="arena-brand", name="ARENA", type="creative", thumb="thumb.jpg", label="Concept · Brand identity", basis="Concept",
+    dict(slug="arena-brand", name="ARENA", type="creative", thumb="thumb.jpg", label="Brand identity", basis="Studio project",
          deliverables="Wordmark, color palette, business cards, signage, product packaging, member ID, apparel, out-of-home",
          color="#D6D3CC", summary="A men's health brand with quiet confidence: a wide-tracked wordmark in black and gold, carried through signage, packaging, member cards, apparel and campaign imagery.",
          images=[f"{i:02d}.jpg" for i in range(1, 10)]),
-    dict(slug="qubik-brand", name="QUBIK", type="creative", thumb="thumb.jpg", label="Concept · Brand identity", basis="Concept",
+    dict(slug="qubik-brand", name="QUBIK", type="creative", thumb="thumb.jpg", label="Brand identity", basis="Studio project",
          deliverables="Logo and block mark, color palette, stationery, site hoarding, office and site signage, safety gear",
          color="#D6D3CC", summary="An engineering identity built from the block: a square mark and wide wordmark in black, concrete grey and safety orange, from drawing sets and hoardings to hard hats on site.",
          images=[f"{i:02d}.jpg" for i in range(1, 11)]),
@@ -492,7 +501,7 @@ def website_work():
       <div class="img" style="background:#1A1A1A"><span class="lbl">Before</span></div>
       <div class="img" style="background:#2A1420"><span class="lbl">After</span></div>
     </div>
-    <p class="fine" style="color:var(--dark-mute)">Real before-and-after redesigns, shown with permission. Speculative redesigns are labeled as concepts.</p>
+    <p class="fine" style="color:var(--dark-mute)">Real before-and-after redesigns, shown with permission.</p>
   </div>
 </section>
 
