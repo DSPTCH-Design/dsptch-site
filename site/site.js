@@ -64,3 +64,10 @@
     });
   }
 })();
+
+// before/after compare slider
+document.querySelectorAll('.cmp input[type=range]').forEach(function (r) {
+  var box = r.closest('.cmp');
+  var set = function () { box.style.setProperty('--pos', r.value + '%'); };
+  r.addEventListener('input', set); set();
+});

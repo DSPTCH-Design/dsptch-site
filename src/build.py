@@ -835,11 +835,14 @@ def new_website():
     web = [by[s] for s in ("merrick", "alden-mercer", "arena")]
     def ba(slug, name, before_alt, after_alt):
         return f"""<figure class="ba-pair">
-        <div class="ba">
-          <div class="img"><img src="images/offer/{slug}-before.jpg" alt="{before_alt}" loading="lazy"><span class="lbl">Before</span></div>
-          <div class="img"><img src="images/offer/{slug}.jpg" alt="{after_alt}" loading="lazy"><span class="lbl">After</span></div>
+        <div class="cmp" style="--pos:50%">
+          <img src="images/offer/{slug}.jpg" alt="{after_alt}" loading="lazy">
+          <img class="before" src="images/offer/{slug}-before.jpg" alt="{before_alt}" loading="lazy">
+          <span class="lbl l">Before</span><span class="lbl r">After</span>
+          <span class="bar" aria-hidden="true"><span class="knob"></span></span>
+          <input type="range" min="0" max="100" value="50" aria-label="Drag to compare the old and new {name} websites">
         </div>
-        <figcaption>{name}</figcaption>
+        <figcaption>{name} · drag to compare</figcaption>
       </figure>"""
     return noindex(head("Free Homepage Design — DSPTCH Design", "See your new homepage before you spend a dollar. A free, no-obligation homepage design for Chicagoland service businesses.")) + SPRITE + f"""<div class="top">
   <div class="wrap">
