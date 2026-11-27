@@ -917,7 +917,6 @@ def new_website():
         ("What do I get?", "A custom design for your homepage, presented on a short call, showing how your business could look and read online."),
         ("What if I want the full website?", "We'll recommend the right package with a fixed price. Website packages start at $3,500."),
         ("What do you need from me?", "Your current website if you have one, your main services and the one thing you want visitors to do. A logo and photos help, but aren't required."),
-        ("Who is DSPTCH Design?", "A Chicago-based design studio led by Executive Creative Director Isidro Hurtado. We design and build websites for established businesses."),
     ])}
   </div>
 </section>
