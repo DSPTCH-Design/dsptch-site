@@ -832,7 +832,7 @@ def noindex(h):
 
 def new_website():
     by = {p["slug"]: p for p in PROJECTS}
-    web = [by[s] for s in ("merrick", "alden-mercer", "arena")]
+    web = [by[s] for s in ("merrick", "alden-mercer", "skinlab")]
     def ba(slug, name, before_alt, after_alt):
         return f"""<figure class="ba-pair">
         <div class="cmp" style="--pos:50%">
