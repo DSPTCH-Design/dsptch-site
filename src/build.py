@@ -165,7 +165,7 @@ def nav(active="", minimal=False):
     if minimal:
         return f"""<nav class="nav" aria-label="Main">
       <a href="index.html" aria-label="DSPTCH Design home"><svg class="logo"><use href="#logo"/></svg></a>
-      <a class="btn or" href="#offer-form">Tell Us About Your Website</a>
+      <a class="btn or" href="#get-started">Get My Free Design</a>
     </nav>"""
     cur = ' aria-current="page"'
     links = "".join(f'<a href="{h}"{cur if h == active else ""}>{t}</a>' for h, t in NAV)
@@ -823,67 +823,110 @@ def thanks():
         '<a class="btn or" href="work.html">Explore Our Work</a><a class="btn ghost" href="index.html">Back to Home</a>') + footer(show_close=False) + tail()
 
 
-def offer():
-    web = [p for p in PROJECTS if p["type"] == "website"][:3]
-    return head("A Better Website — DSPTCH Design", "Premium design. Clear packages. A more straightforward launch.") + SPRITE + f"""<div class="top">
+INDUSTRY = ["Home services / trades", "Legal", "Health, wellness or fitness", "Professional services", "Other"]
+
+
+def noindex(h):
+    return h.replace("<title>", '<meta name="robots" content="noindex">\n<title>', 1)
+
+
+def new_website():
+    by = {p["slug"]: p for p in PROJECTS}
+    web = [by[s] for s in ("merrick", "alden-mercer", "arena")]
+    def ba(slug, name, before_alt, after_alt):
+        return f"""<figure class="ba-pair">
+        <div class="ba">
+          <div class="img"><img src="images/offer/{slug}-before.jpg" alt="{before_alt}" loading="lazy"><span class="lbl">Before</span></div>
+          <div class="img"><img src="images/offer/{slug}.jpg" alt="{after_alt}" loading="lazy"><span class="lbl">After</span></div>
+        </div>
+        <figcaption>{name}</figcaption>
+      </figure>"""
+    return noindex(head("Free Homepage Design — DSPTCH Design", "See your new homepage before you spend a dollar. A free, no-obligation homepage design for Chicagoland service businesses.")) + SPRITE + f"""<div class="top">
   <div class="wrap">
     {nav(minimal=True)}
     <header class="phero">
-      <span class="dot">DSPTCH Design Websites</span>
-      <h1>Your business deserves <span>a better website.</span></h1>
-      <div class="hero-bot"><p>Premium design. Clear packages. A more straightforward launch.</p><div class="ctas"><a class="btn or" href="#offer-packages">See Website Packages</a></div></div>
+      <span class="dot">Free homepage design · Chicagoland businesses</span>
+      <h1>See your new homepage <span>before you spend a dollar.</span></h1>
+      <div class="hero-bot"><p>We'll design a custom homepage for your business, free. If you like it, we'll build the full site at a fixed price. If not, there's no obligation.</p><div class="ctas"><a class="btn or" href="#get-started">Claim My Free Homepage Design</a></div></div>
     </header>
   </div>
 </div>
 
 <section class="wrap sec">
-  <div class="grid">{"".join(card(p) for p in web)}</div>
+  <div class="head"><h2>Same business.<br>A sharper first impression.</h2><span class="dot">Before and after</span></div>
+  <div class="ba-list">
+    {ba("merrick", "Merrick Roofing", "Merrick Roofing's dated website", "Merrick Roofing's redesigned homepage")}
+    {ba("arlo", "ARLO Plumbing", "ARLO Plumbing's dated website", "ARLO Plumbing's redesigned homepage")}
+  </div>
 </section>
 
 <section class="dark">
   <div class="wrap sec">
-    <div class="split">
-      <span class="dot">Who this is for</span>
-      <div class="body"><h2 class="h2s">Established businesses with outdated sites, straightforward content and a need for a more professional digital presence.</h2></div>
-    </div>
-    <div class="split">
-      <span class="dot">What you get</span>
-      <div class="body"><ul class="tags"><li>Refined design</li><li>Responsive build</li><li>Lead capture</li><li>Clear revision process</li><li>Launch handoff</li></ul></div>
-    </div>
+    <div class="head"><h2>How it works</h2><span class="dot">Three simple steps</span></div>
+    <ol class="steps n3">
+      <li><h3>Tell us about your business</h3><p>Two minutes. Your business, your current site and what you want customers to do.</p></li>
+      <li><h3>We design your homepage</h3><p>Our creative team designs a custom homepage built around your business and the customers you want.</p></li>
+      <li><h3>Review it together</h3><p>We walk you through it on a short call. If you love it, we'll quote the full site at a fixed price. If not, no hard feelings.</p></li>
+    </ol>
   </div>
 </section>
 
-<section class="wrap sec" id="offer-packages">
-  <div class="head"><h2>Packages</h2><span class="dot">Clear scope, clear price</span></div>
-  {pk_cards()}
+<section class="wrap sec">
+  <div class="head"><h2>Recent websites</h2><a class="dot" href="website-work.html">See all work</a></div>
+  <div class="grid">{"".join(card(p) for p in web)}</div>
 </section>
 
 <section class="wrap">
   <div class="split">
-    <span class="dot">Questions</span>
-    {faq([FAQ["incl"], FAQ["need"], FAQ["time"], FAQ["edit"]])}
+    <span class="dot">Who this is for</span>
+    <div class="body"><h2 class="h2s">Chicagoland service businesses whose website no longer matches the quality of their work.</h2>
+      <ul class="tags"><li>Roofing and HVAC</li><li>Plumbing</li><li>Home services</li><li>Law firms</li><li>Physical therapy and fitness</li><li>Clinics and med spas</li></ul></div>
   </div>
 </section>
 
-<section class="wrap sec" id="offer-form">
+<section class="wrap sec" id="get-started">
   <div class="split">
-    <span class="dot">Tell us about your website</span>
-    <form class="form" name="website-offer" method="POST" action="thanks.html" data-netlify="true" netlify-honeypot="company-website">
-      <input type="hidden" name="form-name" value="website-offer">
+    <span class="dot">Claim your free homepage design</span>
+    <form class="form" name="free-homepage" method="POST" action="thanks-free-homepage.html" data-netlify="true" netlify-honeypot="company-website">
+      <input type="hidden" name="form-name" value="free-homepage">
       <input type="hidden" name="source" id="source">
       <p class="hp"><label>Leave this empty <input name="company-website"></label></p>
       <div class="fgrid">
-        {field("o-name", "Name", req=True)}
-        {field("o-email", "Work email", type_="email", req=True)}
-        {field("o-url", "Current website", type_="url", full=True, ph="https://")}
-        {field("o-budget", "Budget", "select", full=True, options=BUDGET_WEB)}
+        {field("fh-name", "Name", req=True)}
+        {field("fh-email", "Work email", type_="email", req=True)}
+        {field("fh-business", "Business name", req=True)}
+        {field("fh-phone", "Phone", type_="tel")}
+        {field("fh-url", "Current website", type_="url", ph="yourbusiness.com")}
+        {field("fh-industry", "Industry", "select", req=True, options=INDUSTRY)}
+        {field("fh-notes", "Anything we should know?", "textarea", full=True, ph="What you do, who your customers are, what's not working on your current site")}
       </div>
-      <div class="submit"><button class="btn or" type="submit">Tell Us About Your Website</button></div>
+      <div class="submit"><button class="btn or" type="submit">Claim My Free Homepage Design</button>
+        <p class="talk">No payment or commitment. Prefer to talk? Call <a href="tel:{PHONE_TEL}">{PHONE}</a>.</p></div>
     </form>
   </div>
 </section>
 
+<section class="wrap sec">
+  <div class="split">
+    <span class="dot">Questions</span>
+    {faq([
+        ("Is it really free?", "Yes. The homepage design costs nothing, and there's no obligation to move forward."),
+        ("What do I get?", "A custom design for your homepage, presented on a short call, showing how your business could look and read online."),
+        ("What if I want the full website?", "We'll recommend the right package with a fixed price. Website packages start at $3,500."),
+        ("What do you need from me?", "Your current website if you have one, your main services and the one thing you want visitors to do. A logo and photos help, but aren't required."),
+        ("Who is DSPTCH Design?", "A Chicago-based design studio led by Executive Creative Director Isidro Hurtado. We design and build websites for established businesses."),
+    ])}
+  </div>
+</section>
+
 {footer(show_close=False)}""" + tail()
+
+
+def thanks_free():
+    return noindex(head("Thank You — DSPTCH Design", "We've received your free homepage design request.")) + SPRITE + page_hero(
+        "", "Thank you", "You're in. <span>We'll be in touch soon.</span>",
+        "Thanks for requesting your free homepage design. We'll reach out within one business day to confirm a few details and get started.",
+        '<a class="btn or" href="website-work.html">See Recent Websites</a><a class="btn ghost" href="index.html">Visit Our Site</a>', plain=True) + footer(show_close=False) + tail()
 
 
 # ---------------------------------------------------------------- legal + 404
@@ -1147,7 +1190,7 @@ def build():
     out = {
         "index.html": home(), "websites.html": websites(), "packages.html": packages(), "work.html": work(),
         "website-work.html": website_work(), "design-support.html": design_support(), "design-plans.html": design_plans(),
-        "about.html": about(), "start.html": start(), "thanks.html": thanks(), "website-offer.html": offer(),
+        "about.html": about(), "start.html": start(), "thanks.html": thanks(), "new-website.html": new_website(), "thanks-free-homepage.html": thanks_free(),
         "privacy.html": legal("privacy"), "terms.html": legal("terms"), "404.html": notfound(),
     }
     for i, p in enumerate(real()):
@@ -1169,9 +1212,10 @@ def build():
             red.append(f"/portfolio-item/{p['old']}  /project-{p['slug']}  301")
     red += ["/portfolio-item/*  /work  301", "", "# Routes from the strategy doc",
             "/websites/pricing  /packages  301", "/work/websites  /website-work  301",
-            "/design-support/pricing  /design-plans  301"]
+            "/design-support/pricing  /design-plans  301",
+            "", "# Ad landing page", "/website-offer  /new-website  301", "/website-offer.html  /new-website  301"]
     (OUT / "_redirects").write_text("\n".join(red) + "\n")
-    urls = ["" if n == "index.html" else n[:-5] for n in out if n not in ("404.html", "thanks.html")]
+    urls = ["" if n == "index.html" else n[:-5] for n in out if n not in ("404.html", "thanks.html", "new-website.html", "thanks-free-homepage.html")]
     sm = "".join(f"<url><loc>https://dsptchdesign.com/{u}</loc></url>" for u in urls)
     (OUT / "sitemap.xml").write_text(f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>')
     (OUT / "robots.txt").write_text("User-agent: *\nAllow: /\nSitemap: https://dsptchdesign.com/sitemap.xml\n")

@@ -326,3 +326,8 @@ img{max-width:100%;display:block}
 .foot .tel{color:var(--ink)}
 .submit .talk{font-size:14px;color:var(--mute);margin-top:8px}
 .submit .talk a{color:var(--ink)}
+.ba-list{display:grid;gap:clamp(32px,4vw,56px)}
+.ba-pair figcaption{margin-top:12px;font-size:14px;color:var(--mute)}
+.ba .img img{object-position:top center}
+@media (max-width:720px){.ba{grid-template-columns:1fr}}
+.ba-pair{margin:0}

@@ -31,3 +31,7 @@
 /websites/pricing  /packages  301
 /work/websites  /website-work  301
 /design-support/pricing  /design-plans  301
+
+# Ad landing page
+/website-offer  /new-website  301
+/website-offer.html  /new-website  301
