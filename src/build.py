@@ -899,7 +899,7 @@ def new_website():
 
 
 
-<section class="wrap">
+<section class="wrap sec">
   <div class="split">
     <span class="dot">Who this is for</span>
     <div class="body"><h2 class="h2s">Chicagoland service businesses whose website no longer matches the quality of their work.</h2>
