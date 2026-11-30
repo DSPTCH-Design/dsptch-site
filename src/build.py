@@ -135,7 +135,7 @@ ORG_LD = json.dumps({"@context": "https://schema.org", "@type": "ProfessionalSer
 
 # Google Tag Manager. Paste the container ID (GTM-XXXXXXX) here to turn tracking on site-wide.
 # The Meta Pixel and its "lead" event are configured inside GTM, not in this code.
-GTM_ID = ""
+GTM_ID = "GTM-PWD64Z9H"
 
 
 def gtm_head():
