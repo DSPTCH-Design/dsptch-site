@@ -133,6 +133,29 @@ ORG_LD = json.dumps({"@context": "https://schema.org", "@type": "ProfessionalSer
     "description": "Premium, fixed-scope websites and on-demand creative support."})
 
 
+# Google Tag Manager. Paste the container ID (GTM-XXXXXXX) here to turn tracking on site-wide.
+# The Meta Pixel and its "lead" event are configured inside GTM, not in this code.
+GTM_ID = ""
+
+
+def gtm_head():
+    if not GTM_ID:
+        return ""
+    return f"""<script>window.dataLayer=window.dataLayer||[];(function(w,d,s,l,i){{w[l].push({{'gtm.start':new Date().getTime(),event:'gtm.js'}});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);}})(window,document,'script','dataLayer','{GTM_ID}');</script>
+"""
+
+
+def gtm_body():
+    if not GTM_ID:
+        return ""
+    return f'<noscript><iframe src="https://www.googletagmanager.com/ns.html?id={GTM_ID}" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>\n'
+
+
+def lead_event(source):
+    """Fires a 'lead' event into the dataLayer on a thank-you page, for the Meta Pixel / ads conversion."""
+    return f"<script>window.dataLayer=window.dataLayer||[];window.dataLayer.push({{event:'lead',lead_source:'{source}'}});</script>"
+
+
 def head(title, desc, full=True):
     meta = f"""<title>{e(title)}</title>
 <meta name="description" content="{e(desc)}">
@@ -153,9 +176,9 @@ def head(title, desc, full=True):
 <meta property="og:title" content="{e(title)}">
 <meta property="og:description" content="{e(desc)}">
 <script type="application/ld+json">{ORG_LD}</script>
-</head>
+{gtm_head()}</head>
 <body>
-"""
+{gtm_body()}"""
 
 
 SPRITE = f'<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="logo" viewBox="0 0 742.27 131.612"><path fill="currentColor" d="{LOGO_PATH}"/></symbol></svg>\n'
@@ -817,7 +840,7 @@ def start():
 
 
 def thanks():
-    return head("Thank You — DSPTCH Design", "We've received your project details.") + SPRITE + page_hero(
+    return head("Thank You — DSPTCH Design", "We've received your project details.") + lead_event("start") + SPRITE + page_hero(
         "", "Thank you", "Thanks. We've received <span>your project details.</span>",
         "Our team will review your request and follow up with the most relevant next step. If we need clarification about your site or timeline, we'll reach out.",
         '<a class="btn or" href="work.html">Explore Our Work</a><a class="btn ghost" href="index.html">Back to Home</a>') + footer(show_close=False) + tail()
@@ -836,8 +859,8 @@ def new_website():
     def ba(slug, name, before_alt, after_alt):
         return f"""<figure class="ba-pair">
         <div class="cmp" style="--pos:50%">
-          <img src="images/offer/{slug}.jpg" alt="{after_alt}" loading="lazy">
-          <img class="before" src="images/offer/{slug}-before.jpg" alt="{before_alt}" loading="lazy">
+          <picture><source media="(max-width:720px)" srcset="images/offer/m-{slug}.jpg"><img src="images/offer/{slug}.jpg" alt="{after_alt}" loading="lazy"></picture>
+          <picture class="before"><source media="(max-width:720px)" srcset="images/offer/m-{slug}-before.jpg"><img src="images/offer/{slug}-before.jpg" alt="{before_alt}" loading="lazy"></picture>
           <span class="lbl l">Before</span><span class="lbl r">After</span>
           <span class="bar" aria-hidden="true"><span class="knob"></span></span>
           <input type="range" min="0" max="100" value="50" aria-label="Drag to compare the old and new {name} websites">
@@ -874,16 +897,25 @@ def new_website():
   </div>
 </section>
 
-<section class="wrap sec">
-  <div class="head"><h2>Recent websites</h2><a class="dot" href="website-work.html">See all work</a></div>
-  <div class="grid">{"".join(card(p) for p in web)}</div>
-</section>
+
 
 <section class="wrap">
   <div class="split">
     <span class="dot">Who this is for</span>
     <div class="body"><h2 class="h2s">Chicagoland service businesses whose website no longer matches the quality of their work.</h2>
       <ul class="tags"><li>Roofing and HVAC</li><li>Plumbing</li><li>Home services</li><li>Law firms</li><li>Physical therapy and fitness</li><li>Clinics and med spas</li></ul></div>
+  </div>
+</section>
+
+<section class="wrap sec">
+  <div class="split">
+    <span class="dot">Questions</span>
+    {faq([
+        ("Is it really free?", "Yes. The homepage design costs nothing, and there's no obligation to move forward."),
+        ("What do I get?", "A custom design for your homepage, presented on a short call, showing how your business could look and read online."),
+        ("What if I want the full website?", "We'll recommend the right package with a fixed price. Website packages start at $3,500."),
+        ("What do you need from me?", "Your current website if you have one, your main services and the one thing you want visitors to do. A logo and photos help, but aren't required."),
+    ])}
   </div>
 </section>
 
@@ -910,22 +942,16 @@ def new_website():
 </section>
 
 <section class="wrap sec">
-  <div class="split">
-    <span class="dot">Questions</span>
-    {faq([
-        ("Is it really free?", "Yes. The homepage design costs nothing, and there's no obligation to move forward."),
-        ("What do I get?", "A custom design for your homepage, presented on a short call, showing how your business could look and read online."),
-        ("What if I want the full website?", "We'll recommend the right package with a fixed price. Website packages start at $3,500."),
-        ("What do you need from me?", "Your current website if you have one, your main services and the one thing you want visitors to do. A logo and photos help, but aren't required."),
-    ])}
-  </div>
+  <div class="head"><h2>Recent websites</h2><a class="dot" href="website-work.html">See all work</a></div>
+  <div class="grid">{"".join(card(p) for p in web)}</div>
 </section>
+
 
 {footer(show_close=False)}""" + tail()
 
 
 def thanks_free():
-    return noindex(head("Thank You — DSPTCH Design", "We've received your free homepage design request.")) + SPRITE + page_hero(
+    return noindex(head("Thank You — DSPTCH Design", "We've received your free homepage design request.")) + lead_event("free-homepage") + SPRITE + page_hero(
         "", "Thank you", "You're in. <span>We'll be in touch soon.</span>",
         "Thanks for requesting your free homepage design. We'll reach out within one business day to confirm a few details and get started.",
         '<a class="btn or" href="website-work.html">See Recent Websites</a><a class="btn ghost" href="index.html">Visit Our Site</a>', plain=True) + footer(show_close=False) + tail()
