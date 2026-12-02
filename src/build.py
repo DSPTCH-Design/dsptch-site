@@ -867,8 +867,7 @@ def new_website():
         </div>
         <figcaption>{name} · drag to compare</figcaption>
       </figure>"""
-    return noindex(head("Free Homepage Design — DSPTCH Design", "See your new homepage before you spend a dollar. A free, no-obligation homepage design for Chicagoland service businesses.")) + SPRITE + f"""<div class="top has-loop">
-  <video class="hero-video bg-loop" muted loop playsinline preload="none" data-src="images/video/header-loop.mp4" aria-hidden="true"></video>
+    return noindex(head("Free Homepage Design — DSPTCH Design", "See your new homepage before you spend a dollar. A free, no-obligation homepage design for Chicagoland service businesses.")) + SPRITE + f"""<div class="top">
   <div class="wrap">
     {nav(minimal=True)}
     <header class="phero">
