@@ -71,3 +71,16 @@ document.querySelectorAll('.cmp input[type=range]').forEach(function (r) {
   var set = function () { box.style.setProperty('--pos', r.value + '%'); };
   r.addEventListener('input', set); set();
 });
+
+// header background loop: desktop/tablet only, fades in once playing so it never flickers
+(function () {
+  var v = document.querySelector('.bg-loop');
+  if (!v) return;
+  var big = window.matchMedia('(min-width: 768px)').matches;
+  var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var save = navigator.connection && navigator.connection.saveData;
+  if (!big || still || save) return;
+  v.addEventListener('playing', function () { v.classList.add('on'); }, { once: true });
+  v.src = v.dataset.src;
+  var p = v.play(); if (p && p.catch) p.catch(function () {});
+})();
