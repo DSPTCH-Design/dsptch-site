@@ -11,6 +11,7 @@ OUT = HERE.parent / "site"
 EMAIL = "hello@dsptchdesign.com"
 PHONE = "(773) 270-1730"
 PHONE_TEL = "+17732701730"
+INSTAGRAM = "https://www.instagram.com/dsptchdesign"
 
 # ---------------------------------------------------------------- projects
 # type: "website" or "creative".  basis: "Bespoke engagement" | "DSPTCH package" | "Studio project"
@@ -129,7 +130,7 @@ e = html.escape
 
 # ---------------------------------------------------------------- partials
 ORG_LD = json.dumps({"@context": "https://schema.org", "@type": "ProfessionalService", "name": "DSPTCH Design",
-    "url": "https://dsptchdesign.com/", "email": EMAIL, "telephone": PHONE_TEL,
+    "url": "https://dsptchdesign.com/", "email": EMAIL, "telephone": PHONE_TEL, "sameAs": [INSTAGRAM],
     "description": "Premium, fixed-scope websites and on-demand creative support."})
 
 
@@ -236,7 +237,7 @@ def footer(close_h="It's time for an upgrade.", close_cta=("start.html", "Start 
     return f"""<section class="wrap">
   {close}
   <footer class="foot">
-    <span class="contact"><span class="mail">{EMAIL}</span><a class="tel" href="tel:{PHONE_TEL}">{PHONE}</a></span>
+    <span class="contact"><span class="mail">{EMAIL}</span><a class="tel" href="tel:{PHONE_TEL}">{PHONE}</a><a class="ig" href="{INSTAGRAM}" target="_blank" rel="noopener" aria-label="DSPTCH Design on Instagram"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg><span>Instagram</span></a></span>
     <ul><li><a href="websites.html">Websites</a></li><li><a href="packages.html">Packages</a></li><li><a href="design-support.html">Design Support</a></li><li><a href="work.html">Work</a></li><li><a href="about.html">About</a></li><li><a href="blog.html">Blog</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li></ul>
   </footer>
   <svg class="logo giant" aria-hidden="true"><use href="#logo"/></svg>
