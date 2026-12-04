@@ -877,9 +877,9 @@ def new_website():
   <div class="wrap">
     {nav(minimal=True)}
     <header class="phero">
-      <span class="dot">Free homepage design · Chicagoland businesses</span>
+      <span class="dot">Free homepage design · Built for every screen</span>
       <h1>See your new homepage <span>before you spend a dollar.</span></h1>
-      <div class="hero-bot"><p>We'll design a custom homepage for your business, free. If you like it, we'll build the full site at a fixed price. If not, there's no obligation.</p><div class="ctas"><a class="btn ghost" href="#get-started">Claim My Free Homepage Design</a></div></div>
+      <div class="hero-bot"><p>We'll design a custom homepage for your business, free, in 3 business days, then walk you through it on a 15-minute call. Love it? We'll build the rest at a fixed price. If not, no obligation.</p><div class="ctas"><a class="btn ghost" href="#get-started">Claim My Free Homepage Design</a></div></div>
     </header>
   </div>
 </div>
@@ -892,13 +892,22 @@ def new_website():
   </div>
 </section>
 
+<section class="wrap sec">
+  <div class="head"><h2>What a better homepage does</h2><span class="dot">On every screen</span></div>
+  <ol class="steps n3">
+    <li><h3>Says what you do, fast</h3><p>Visitors understand your services and who you serve in the first few seconds, without hunting.</p></li>
+    <li><h3>Gives reasons to trust you</h3><p>Your work, reviews and credentials are easy to find, so customers feel confident choosing you.</p></li>
+    <li><h3>Makes contact effortless</h3><p>Calling, booking or requesting a quote takes one tap, especially on a phone, where most of your customers find you.</p></li>
+  </ol>
+</section>
+
 <section class="dark">
   <div class="wrap sec">
     <div class="head"><h2>How it works</h2><span class="dot">Three simple steps</span></div>
     <ol class="steps n3">
-      <li><h3>Tell us about your business</h3><p>Two minutes. Your business, your current site and what you want customers to do.</p></li>
-      <li><h3>We design your homepage</h3><p>Our creative team designs a custom homepage built around your business and the customers you want.</p></li>
-      <li><h3>Review it together</h3><p>We walk you through it on a short call. If you love it, we'll quote the full site at a fixed price. If not, no hard feelings.</p></li>
+      <li><h3>Tell us about your business</h3><p>One minute. Your name, business and current website are all we need to start.</p></li>
+      <li><h3>We design your homepage</h3><p>Our creative team designs a custom homepage for your business, desktop and mobile, within 3 business days.</p></li>
+      <li><h3>Review it together</h3><p>We walk you through it on a 15-minute call. If you love it, we'll quote the full site at a fixed price. If not, no hard feelings.</p></li>
     </ol>
   </div>
 </section>
@@ -918,7 +927,8 @@ def new_website():
     <span class="dot">Questions</span>
     {faq([
         ("Is it really free?", "Yes. The homepage design costs nothing, and there's no obligation to move forward."),
-        ("What do I get?", "A custom design for your homepage, presented on a short call, showing how your business could look and read online."),
+        ("What's the catch?", "There isn't one. Most businesses that see their new homepage want the full site, so we're happy to design it first and let the work speak for itself."),
+        ("What do I get?", "A custom homepage design for desktop and mobile, delivered within 3 business days and presented on a 15-minute call."),
         ("What if I want the full website?", "We'll recommend the right package with a fixed price. Website packages start at $3,500."),
         ("What do you need from me?", "Your current website if you have one, your main services and the one thing you want visitors to do. A logo and photos help, but aren't required."),
     ])}
@@ -941,13 +951,11 @@ def new_website():
         {field("fh-name", "Name", req=True)}
         {field("fh-email", "Work email", type_="email", req=True)}
         {field("fh-business", "Business name", req=True)}
-        {field("fh-phone", "Phone", type_="tel")}
-        {field("fh-url", "Current website", type_="url", ph="yourbusiness.com")}
-        {field("fh-industry", "Industry", "select", req=True, options=INDUSTRY)}
-        {field("fh-notes", "Anything we should know?", "textarea", full=True, ph="What you do, who your customers are, what's not working on your current site")}
+        {field("fh-url", "Current website (optional)", type_="url", ph="yourbusiness.com")}
+        {field("fh-phone", "Phone (optional)", type_="tel")}
       </div>
       <div class="submit"><button class="btn or" type="submit">Claim My Free Homepage Design</button>
-        <p class="talk">No payment or commitment. Prefer to talk? Call <a href="tel:{PHONE_TEL}">{PHONE}</a>.</p></div>
+        <p class="talk">No payment, no contract. Your design is ready in 3 business days. Prefer to talk? Call <a href="tel:{PHONE_TEL}">{PHONE}</a>.</p></div>
     </form>
   </div>
 </section>
