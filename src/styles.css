@@ -349,3 +349,23 @@ img{max-width:100%;display:block}
 @media (max-width:720px){.cmp{aspect-ratio:390/720;max-width:420px;margin:0 auto}}
 .foot .ig{display:inline-flex;align-items:center;gap:8px;color:var(--ink)}
 .foot .ig svg{flex:none}
+/* ---- landing hero visual ---- */
+.hero-shot{position:relative;margin:clamp(48px,6vw,88px) 0 0;padding-right:clamp(40px,8vw,140px)}
+.hero-shot .browser{background:#1b1b1f;border-radius:10px;padding:28px 0 0;box-shadow:0 30px 80px rgba(0,0,0,.45);overflow:hidden;position:relative}
+.hero-shot .dots{position:absolute;top:10px;left:14px;display:flex;gap:6px}
+.hero-shot .dots i{width:9px;height:9px;border-radius:50%;background:#3a3a40}
+.hero-shot .browser img{display:block;width:100%;height:auto}
+.hero-shot .phone{position:absolute;right:0;bottom:-8%;width:clamp(110px,19%,250px);border-radius:clamp(14px,2.2vw,30px);border:clamp(4px,.6vw,8px) solid #111;overflow:hidden;box-shadow:0 24px 60px rgba(0,0,0,.5);background:#111}
+.hero-shot .phone img{display:block;width:100%;height:auto}
+.phero:has(+.hero-shot){padding-bottom:0}
+.top:has(.hero-shot){padding-bottom:clamp(48px,6vw,96px)}
+/* ---- mobile before/after: static screens ---- */
+.ba-m{display:none}
+@media (max-width:720px){
+  .ba-pair .cmp{display:none}
+  .ba-m{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .ba-m div{position:relative;border-radius:var(--r);overflow:hidden;background:var(--line)}
+  .ba-m img{display:block;width:100%;height:auto}
+  .ba-m .lbl{position:absolute;bottom:8px;left:8px;background:#fff;color:var(--ink);font-size:11px;font-weight:500;padding:4px 8px;border-radius:4px}
+  .ba-pair .drag{display:none}
+}

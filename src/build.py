@@ -871,7 +871,11 @@ def new_website():
           <span class="bar" aria-hidden="true"><span class="knob"></span></span>
           <input type="range" min="0" max="100" value="50" aria-label="Drag to compare the old and new {name} websites">
         </div>
-        <figcaption>{name} · drag to compare</figcaption>
+        <div class="ba-m" aria-hidden="true">
+          <div><span class="lbl">Before</span><img src="images/offer/m-{slug}-before.jpg" alt="" loading="lazy"></div>
+          <div><span class="lbl">After</span><img src="images/offer/m-{slug}.jpg" alt="" loading="lazy"></div>
+        </div>
+        <figcaption>{name}<span class="drag"> · drag to compare</span></figcaption>
       </figure>"""
     return noindex(head("Free Homepage Design — DSPTCH Design", "See your new homepage before you spend a dollar. A free, no-obligation homepage design for Chicagoland service businesses.")) + SPRITE + f"""<div class="top">
   <div class="wrap">
@@ -881,6 +885,10 @@ def new_website():
       <h1>See your new homepage <span>before you spend a dollar.</span></h1>
       <div class="hero-bot"><p>We'll design a custom homepage for your business, free, in 3 business days, then walk you through it on a 15-minute call. Love it? We'll build the rest at a fixed price. If not, no obligation.</p><div class="ctas"><a class="btn ghost" href="#get-started">Claim My Free Homepage Design</a></div></div>
     </header>
+    <figure class="hero-shot" aria-label="A homepage designed by DSPTCH, on desktop and phone">
+      <div class="browser"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><img src="images/offer/hero-desktop.jpg" alt="Skin LAB homepage on desktop" width="1800" height="1125"></div>
+      <div class="phone"><img src="images/offer/hero-phone.jpg" alt="Skin LAB homepage on a phone" width="780" height="1600"></div>
+    </figure>
   </div>
 </div>
 
