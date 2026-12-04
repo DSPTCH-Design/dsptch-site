@@ -785,6 +785,11 @@ def start():
     <input type="hidden" name="form-name" value="start">
     <input type="hidden" name="package" id="package">
     <input type="hidden" name="source" id="source">
+      <input type="hidden" name="utm_source" data-track="utm_source">
+      <input type="hidden" name="utm_medium" data-track="utm_medium">
+      <input type="hidden" name="utm_campaign" data-track="utm_campaign">
+      <input type="hidden" name="utm_content" data-track="utm_content">
+      <input type="hidden" name="utm_term" data-track="utm_term">
     <p class="hp"><label>Leave this empty <input name="company-website"></label></p>
 
     <fieldset class="fs">
@@ -926,6 +931,11 @@ def new_website():
     <form class="form" name="free-homepage" method="POST" action="thanks-free-homepage.html" data-netlify="true" netlify-honeypot="company-website">
       <input type="hidden" name="form-name" value="free-homepage">
       <input type="hidden" name="source" id="source">
+      <input type="hidden" name="utm_source" data-track="utm_source">
+      <input type="hidden" name="utm_medium" data-track="utm_medium">
+      <input type="hidden" name="utm_campaign" data-track="utm_campaign">
+      <input type="hidden" name="utm_content" data-track="utm_content">
+      <input type="hidden" name="utm_term" data-track="utm_term">
       <p class="hp"><label>Leave this empty <input name="company-website"></label></p>
       <div class="fgrid">
         {field("fh-name", "Name", req=True)}

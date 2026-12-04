@@ -33,8 +33,15 @@
   // Query params (package / intent / ad source)
   var q = {};
   try { new URLSearchParams(location.search).forEach(function (v, k) { q[k] = v; }); } catch (e) {}
+  // Ad tracking: keep the first ad click's tags for the visit, even if the visitor browses other pages
+  var keys = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"], t = {};
+  try { t = JSON.parse(sessionStorage.getItem("dsptch_utm") || "{}"); } catch (e) {}
+  if (keys.some(function (k) { return q[k]; })) { t = {}; keys.forEach(function (k) { if (q[k]) t[k] = q[k]; }); }
+  if (!t.ref) t.ref = document.referrer || "direct";
+  try { sessionStorage.setItem("dsptch_utm", JSON.stringify(t)); } catch (e) {}
+  document.querySelectorAll("[data-track]").forEach(function (i) { i.value = t[i.dataset.track] || ""; });
   var src = document.getElementById("source");
-  if (src) src.value = [q.utm_source, q.utm_medium, q.utm_campaign].filter(Boolean).join(" / ") || document.referrer || "direct";
+  if (src) src.value = [t.utm_source, t.utm_medium, t.utm_campaign].filter(Boolean).join(" / ") || t.ref;
   var pkg = document.getElementById("package");
   if (pkg && (q.package || q.plan)) pkg.value = q.package || q.plan;
 
