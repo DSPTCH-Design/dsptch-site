@@ -369,3 +369,14 @@ img{max-width:100%;display:block}
   .ba-m .lbl{position:absolute;bottom:8px;left:8px;background:#fff;color:var(--ink);font-size:11px;font-weight:500;padding:4px 8px;border-radius:4px}
   .ba-pair .drag{display:none}
 }
+/* ---- landing hero: copy left, visual right ---- */
+.lp-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(32px,4vw,72px);align-items:center;padding-block:clamp(40px,5vw,72px) clamp(56px,6vw,96px)}
+.lp-hero h1{font-size:clamp(40px,4.6vw,76px);line-height:.98;max-width:14ch}
+.lp-hero .lp-copy p{margin-top:clamp(20px,2vw,28px);max-width:44ch;color:rgba(255,255,255,.72)}
+.lp-hero .ctas{margin-top:clamp(24px,2.4vw,36px)}
+.lp-hero .hero-shot{margin:0;padding-right:clamp(28px,4vw,64px)}
+.top:has(.lp-hero){padding-bottom:0}
+@media (max-width:900px){
+  .lp-hero{grid-template-columns:1fr;padding-block:32px 56px}
+  .lp-hero .hero-shot{padding-right:44px;margin-bottom:12px}
+}
