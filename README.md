@@ -9,4 +9,6 @@ To change anything, edit `src/` and run `python3 src/build.py` (needs `markdown`
 
 Forms (Start a Project, website offer) use Netlify Forms. Old WordPress URLs are redirected in `site/_redirects`.
 
+Last updated: 2026-12-06
+
 Site by DSPTCH Design.
