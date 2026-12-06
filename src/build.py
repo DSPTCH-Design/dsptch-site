@@ -933,19 +933,6 @@ def new_website():
   </div>
 </section>
 
-<section class="wrap sec">
-  <div class="split">
-    <span class="dot">Questions</span>
-    {faq([
-        ("Is it really free?", "Yes. The homepage design costs nothing, and there's no obligation to move forward."),
-        ("What's the catch?", "There isn't one. Most businesses that see their new homepage want the full site, so we're happy to design it first and let the work speak for itself."),
-        ("What do I get?", "A custom homepage design for desktop and mobile, delivered within 3 business days and presented on a 15-minute call."),
-        ("What if I want the full website?", "We'll recommend the right package with a fixed price. Website packages start at $3,500."),
-        ("What do you need from me?", "Your current website if you have one, your main services and the one thing you want visitors to do. A logo and photos help, but aren't required."),
-    ])}
-  </div>
-</section>
-
 <section class="wrap sec" id="get-started">
   <div class="split">
     <span class="dot">Claim your free homepage design</span>
@@ -968,6 +955,19 @@ def new_website():
       <div class="submit"><button class="btn or" type="submit">Claim My Free Homepage Design</button>
         <p class="talk">No payment, no contract. Your design is ready in 3 business days. Prefer to talk? Call <a href="tel:{PHONE_TEL}">{PHONE}</a>.</p></div>
     </form>
+  </div>
+</section>
+
+<section class="wrap sec">
+  <div class="split">
+    <span class="dot">Questions</span>
+    {faq([
+        ("Is it really free?", "Yes. The homepage design costs nothing, and there's no obligation to move forward."),
+        ("What's the catch?", "There isn't one. Most businesses that see their new homepage want the full site, so we're happy to design it first and let the work speak for itself."),
+        ("What do I get?", "A custom homepage design for desktop and mobile, delivered within 3 business days and presented on a 15-minute call."),
+        ("What if I want the full website?", "We'll recommend the right package with a fixed price. Website packages start at $3,500."),
+        ("What do you need from me?", "Your current website if you have one, your main services and the one thing you want visitors to do. A logo and photos help, but aren't required."),
+    ])}
   </div>
 </section>
 
