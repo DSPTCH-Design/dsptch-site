@@ -762,8 +762,16 @@ def opts(xs):
     return '<option value="">Select…</option>' + "".join(f"<option>{x}</option>" for x in xs)
 
 
-def field(id_, label, kind="input", type_="text", req=False, full=False, options=None, ph=""):
+# A domain-like value (yourbusiness.com, https://www.site.com/page). Rejects "none", "N/A", "no website".
+URL_PATTERN = r"\S*[^\s.@]\.[A-Za-z]{2,}\S*"
+
+
+def field(id_, label, kind="input", type_="text", req=False, full=False, options=None, ph="", pattern="", title=""):
     r = " required" if req else ""
+    if pattern:
+        r += f' pattern="{pattern}"'
+    if title:
+        r += f' title="{title}"'
     if kind == "select":
         ctl = f'<select id="{id_}" name="{id_}"{r}>{opts(options)}</select>'
     elif kind == "textarea":
@@ -949,7 +957,7 @@ def new_website():
         {field("fh-name", "Name", req=True)}
         {field("fh-email", "Work email", type_="email", req=True)}
         {field("fh-business", "Business name", req=True)}
-        {field("fh-url", "Current website (optional)", type_="url", ph="yourbusiness.com")}
+        {field("fh-url", "Current website", type_="url", req=True, ph="yourbusiness.com", pattern=URL_PATTERN, title="Enter your current website, like yourbusiness.com")}
         {field("fh-phone", "Phone (optional)", type_="tel")}
       </div>
       <div class="submit"><button class="btn or" type="submit">Claim My Free Homepage Design</button>
@@ -966,7 +974,7 @@ def new_website():
         ("What's the catch?", "There isn't one. Most businesses that see their new homepage want the full site, so we're happy to design it first and let the work speak for itself."),
         ("What do I get?", "A custom homepage design for desktop and mobile, delivered within 3 business days and presented on a 15-minute call."),
         ("What if I want the full website?", "We'll recommend the right package with a fixed price. Website packages start at $3,500."),
-        ("What do you need from me?", "Your current website if you have one, your main services and the one thing you want visitors to do. A logo and photos help, but aren't required."),
+        ("What do you need from me?", "Your current website, your main services and the one thing you want visitors to do. A logo and photos help, but aren't required."),
     ])}
   </div>
 </section>
