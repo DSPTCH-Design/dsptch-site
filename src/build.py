@@ -974,7 +974,7 @@ def new_website():
         ("What's the catch?", "There isn't one. Most businesses that see their new homepage want the full site, so we're happy to design it first and let the work speak for itself."),
         ("What do I get?", "A custom homepage design for desktop and mobile, delivered within 3 business days and presented on a 15-minute call."),
         ("What if I want the full website?", "We'll recommend the right package with a fixed price. Website packages start at $3,500."),
-        ("What do you need from me?", "Your current website, your main services and the one thing you want visitors to do. A logo and photos help, but aren't required."),
+        ("What do you need from me?", "Just your current website. We'll take your services and branding from there, and if a logo or photos would help, we'll ask by email after you submit."),
     ])}
   </div>
 </section>
