@@ -763,7 +763,7 @@ def opts(xs):
 
 
 # A domain-like value (yourbusiness.com, https://www.site.com/page). Rejects "none", "N/A", "no website".
-URL_PATTERN = r"\S*[^\s.@]\.[A-Za-z]{2,}\S*"
+URL_PATTERN = r"[^\s@]*[^\s.@]\.[A-Za-z]{2,}[^\s@]*"
 
 
 def field(id_, label, kind="input", type_="text", req=False, full=False, options=None, ph="", pattern="", title=""):
@@ -957,7 +957,7 @@ def new_website():
         {field("fh-name", "Name", req=True)}
         {field("fh-email", "Work email", type_="email", req=True)}
         {field("fh-business", "Business name", req=True)}
-        {field("fh-url", "Current website", type_="url", req=True, ph="yourbusiness.com", pattern=URL_PATTERN, title="Enter your current website, like yourbusiness.com")}
+        {field("fh-url", "Current website", type_="url", req=True, ph="yourbusiness.com", pattern=URL_PATTERN, title="Enter your website address, like yourbusiness.com (not an email address)")}
         {field("fh-phone", "Phone (optional)", type_="tel")}
       </div>
       <div class="submit"><button class="btn or" type="submit">Claim My Free Homepage Design</button>
